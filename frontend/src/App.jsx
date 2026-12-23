@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { jsPDF } from "jspdf";
 import "./App.css";
 
-const API_URL = https://trustshare-secure-file-sharing-system-2.onrender.com/docs
+const API_URL = "https://trustshare-secure-file-sharing-system-2.onrender.com";
 
 function App() {
   const [activeTab, setActiveTab] = useState("Dashboard");

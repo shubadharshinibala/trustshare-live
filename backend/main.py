@@ -45,6 +45,19 @@ from encryption import encrypt_file, load_key, decrypt_file, MARKER
 from filebase_client import s3_client, FILEBASE_BUCKET
 
 Base.metadata.create_all(bind=engine)
+try:
+    _db = SessionLocal()
+    if not _db.query(models.User).filter(models.User.email == "admin@trustshare.com").first():
+        _db.add(models.User(
+            name="Admin",
+            email="admin@trustshare.com",
+            password=hash_password("Admin@123"),
+            role="admin"
+        ))
+        _db.commit()
+    _db.close()
+except Exception as _e:
+    print("Admin seed check:", _e)
 
 encryption_key = load_key()
 print("ENCRYPTION KEY LENGTH:", len(encryption_key))
